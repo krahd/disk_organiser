@@ -21,7 +21,11 @@ describe("Operation and recycle history rendering", () => {
   let details;
   let fetchMock;
 
-  beforeAll(() => {
+  beforeAll(async () => {
+    // Wait for jsdom to finish its own DOMContentLoaded before booting the fixture.
+    if (document.readyState !== "complete") {
+      await new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+    }
     document.documentElement.innerHTML = fs.readFileSync(
       path.resolve(__dirname, "..", "index.html"),
       "utf8"

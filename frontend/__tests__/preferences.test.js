@@ -20,7 +20,11 @@ describe("Preferences and Ollama controls", () => {
   let fetchMock;
   let scriptLoaded = false;
 
-  beforeAll(() => {
+  beforeAll(async () => {
+    // Wait for jsdom to finish its own DOMContentLoaded before booting the fixture.
+    if (document.readyState !== "complete") {
+      await new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+    }
     document.documentElement.innerHTML = fs.readFileSync(
       path.resolve(__dirname, "..", "index.html"),
       "utf8"

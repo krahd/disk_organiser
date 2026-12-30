@@ -1,6 +1,10 @@
 # Disk Organiser – Project Status
 
-Last updated: 2026-10-13 21:52
+Last updated: 2026-12-30 02:37
+
+## Dependency checks · 30 Dec 2026
+
+The locked backend uses filelock 4.7.0, pypdf 7.4.2 and Pillow 13.0.0. The full Python audit runs independently so a finding cannot conceal test failures. CVE-2026-137940 remains open pending a fixed Pillow release. The Node 24 test environment passed all 665 Jest tests, the YAML compatibility check, Prettier and npm audit. All 709 backend tests passed on Linux with Python 3.12. The file operation safety hold remains in force.
 
 ## Conditional immutable-eleven static-dependency build-only source
 
@@ -1218,4 +1222,4 @@ Current session verification:
 
 ---
 
-Last updated: 2026-10-13 21:52
+Last updated: 2026-12-30 02:37

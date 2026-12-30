@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20.x"
+          node-version: '24.x'
       - run: npm ci
       - name: Test strict inventory catalogue model
         run: npx jest --config jest.config.js --runInBand frontend/__tests__/inventory-snapshot-model.test.js frontend/__tests__/inventory-comparison-model.test.js
@@ -41,7 +41,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
-          node-version: "20.x"
+          node-version: '24.x'
       - run: npm ci
       - name: Install the existing locked Playwright Chromium
         run: npx playwright install --with-deps chromium

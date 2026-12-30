@@ -27,7 +27,9 @@ python backend/worker.py
 Testing
 -------
 
-Run the test-suite with `pytest`:
+For the frontend, use Node 24 (24.15 or newer) with `npm ci`, then `npm test`, `npm run test:dependency-compat` and `npm audit --audit-level=moderate`. The test runtime uses jsdom 31. Wait for its initial page load before dispatching fixture events.
+
+For the backend, use Python 3.12 with `pip install -r backend/requirements-locked.txt` to reproduce CI. Run the test suite with `pytest`:
 
 ```bash
 pytest -q backend/tests
