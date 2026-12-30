@@ -3,7 +3,7 @@ const assert = require("node:assert/strict"),
   fs = require("node:fs"),
   path = require("node:path"),
   { fileURLToPath } = require("node:url");
-const { JSDOM, VirtualConsole, ResourceLoader } = require("jsdom");
+const { JSDOM, VirtualConsole, requestInterceptor } = require("jsdom");
 const root = path.resolve(__dirname, "../frontend"),
   C = require("../frontend/inventory-snapshot-model.js"),
   M = require("../frontend/manual-planning-model.js");
@@ -16,14 +16,11 @@ const example = fs.readFileSync(
     "utf8"
   );
 const checks = [];
-class OwnedOnly extends ResourceLoader {
-  fetch(url, options) {
-    const p = new URL(url);
-    if (p.protocol !== "file:" || path.dirname(fileURLToPath(p)) !== root)
-      throw Error("Unexpected resource: " + url);
-    return super.fetch(url, options);
-  }
-}
+const ownedOnly = requestInterceptor(({ url }) => {
+  const resource = new URL(url);
+  if (resource.protocol !== "file:" || path.dirname(fileURLToPath(resource)) !== root)
+    throw Error("Unexpected resource: " + url);
+});
 async function launch({ embedded = false } = {}) {
   const errors = [],
     downloads = [],
@@ -32,7 +29,7 @@ async function launch({ embedded = false } = {}) {
   vc.on("jsdomError", (e) => errors.push(e.message));
   const dom = await JSDOM.fromFile(path.join(root, "inventory-catalogue.html"), {
     runScripts: "dangerously",
-    resources: new OwnedOnly(),
+    resources: { interceptors: [ownedOnly] },
     pretendToBeVisual: true,
     virtualConsole: vc,
     beforeParse(w) {

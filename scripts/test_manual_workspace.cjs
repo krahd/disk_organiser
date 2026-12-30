@@ -3,17 +3,14 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { fileURLToPath } = require("node:url");
-const { JSDOM, VirtualConsole, ResourceLoader } = require("jsdom");
+const { JSDOM, VirtualConsole, requestInterceptor } = require("jsdom");
 const root = path.resolve(__dirname, "../frontend");
 const checks = [];
-class OwnedOnly extends ResourceLoader {
-  fetch(url, options) {
-    const p = new URL(url);
-    if (p.protocol !== "file:" || path.dirname(fileURLToPath(p)) !== root)
-      throw Error("Unexpected external request: " + url);
-    return super.fetch(url, options);
-  }
-}
+const ownedOnly = requestInterceptor(({ url }) => {
+  const resource = new URL(url);
+  if (resource.protocol !== "file:" || path.dirname(fileURLToPath(resource)) !== root)
+    throw Error("Unexpected resource: " + url);
+});
 async function launch() {
   const errors = [],
     downloads = [];
@@ -21,7 +18,7 @@ async function launch() {
   vc.on("jsdomError", (e) => errors.push(e.message));
   const dom = await JSDOM.fromFile(path.join(root, "manual-workspace.html"), {
     runScripts: "dangerously",
-    resources: new OwnedOnly(),
+    resources: { interceptors: [ownedOnly] },
     pretendToBeVisual: true,
     virtualConsole: vc,
     beforeParse(w) {
