@@ -8,7 +8,7 @@ gunicorn
 filelock>=4.7.0
 xxhash
 send2trash
-Pillow>=13.0.0
+Pillow>=13.1.0
 ImageHash
 pypdf>=7.4.2
 modelito==1.4.3

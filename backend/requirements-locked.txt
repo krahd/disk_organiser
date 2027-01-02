@@ -15,7 +15,7 @@ mccabe==0.7.0
 modelito==1.4.3
 numpy==2.4.4
 packaging==26.1
-Pillow==13.0.0
+Pillow==13.1.0
 pluggy==1.6.0
 pycodestyle==2.14.0
 pyflakes==3.4.0
